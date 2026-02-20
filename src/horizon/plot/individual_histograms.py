@@ -3,7 +3,10 @@ import logging
 import pathlib
 from typing import Any, Literal, Sequence, Union
 
-import dvc.api
+try:
+    import dvc.api
+except ImportError:
+    dvc = None  # type: ignore
 import matplotlib.axes
 import numpy as np
 import pandas as pd

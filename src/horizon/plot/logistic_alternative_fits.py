@@ -5,7 +5,10 @@ import logging
 import pathlib
 from typing import Any
 
-import dvc.api
+try:
+    import dvc.api
+except ImportError:
+    dvc = None  # type: ignore
 import matplotlib.dates as mdates
 import numpy as np
 import pandas as pd

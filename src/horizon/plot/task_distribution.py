@@ -1,7 +1,10 @@
 import argparse
 import pathlib
 
-import dvc.api
+try:
+    import dvc.api
+except ImportError:
+    dvc = None  # type: ignore
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns

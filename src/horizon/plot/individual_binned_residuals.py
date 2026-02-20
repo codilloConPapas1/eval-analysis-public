@@ -3,7 +3,10 @@ import logging
 import pathlib
 from typing import Sequence
 
-import dvc.api
+try:
+    import dvc.api
+except ImportError:
+    dvc = None  # type: ignore
 import numpy as np
 import pandas as pd
 from matplotlib import pyplot as plt

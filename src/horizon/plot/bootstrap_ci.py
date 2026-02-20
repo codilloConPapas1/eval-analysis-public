@@ -4,7 +4,10 @@ import pathlib
 from dataclasses import dataclass
 from typing import Any, List, Literal
 
-import dvc.api
+try:
+    import dvc.api
+except ImportError:
+    dvc = None  # type: ignore
 import numpy as np
 import pandas as pd
 import yaml

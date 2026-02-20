@@ -24,7 +24,10 @@ import pathlib
 from collections import defaultdict
 from typing import Any
 
-import dvc.api
+try:
+    import dvc.api
+except ImportError:
+    dvc = None  # type: ignore
 import pandas as pd
 import yaml
 

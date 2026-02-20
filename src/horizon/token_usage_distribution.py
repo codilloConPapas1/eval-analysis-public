@@ -3,7 +3,10 @@ import logging
 import pathlib
 from typing import Any, cast
 
-import dvc.api
+try:
+    import dvc.api
+except ImportError:
+    dvc = None  # type: ignore
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
