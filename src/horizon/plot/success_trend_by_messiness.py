@@ -6,7 +6,10 @@ import os
 import pathlib
 from typing import Any, Dict, List, Literal, Tuple, TypedDict
 
-import dvc.api
+try:
+    import dvc.api
+except ImportError:
+    dvc = None  # type: ignore
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np

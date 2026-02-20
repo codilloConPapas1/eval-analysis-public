@@ -395,7 +395,10 @@ def main() -> None:
     )
 
     # Load parameters from DVC
+    try:
     import dvc.api
+except ImportError:
+    dvc = None  # type: ignore
 
     params = dvc.api.params_show(stages="wrangle_multiverse_boxplot")
     fig_params = params["figs"]["plot_multiverse_boxplot"]

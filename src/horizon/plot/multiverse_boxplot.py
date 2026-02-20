@@ -5,7 +5,10 @@ import pathlib
 from collections import defaultdict
 from typing import TypedDict
 
-import dvc.api
+try:
+    import dvc.api
+except ImportError:
+    dvc = None  # type: ignore
 import matplotlib.pyplot as plt
 import matplotlib.ticker
 import numpy as np
